@@ -1,0 +1,115 @@
+/*
+ Nick Dardano
+ 1/6/26
+Automobile class vehicle inventory
+ */
+
+import java.util.Scanner;
+
+class Automobile {
+    private String make;
+    private String model;
+    private String color;
+    private int year;
+    private int mileage;
+
+    // Default constructor
+    public Automobile() {
+        try {
+            this.make = "";
+            this.model = "";
+            this.color = "";
+            this.year = 0;
+            this.mileage = 0;
+        } catch(Exception e) {
+            System.out.println("Error initializing default vehicle: " + e.getMessage());
+        }
+    }
+
+    // Parameterized constructor
+    public Automobile(String make, String model, String color, int year, int mileage) {
+        try {
+            this.make = make;
+            this.model = model;
+            this.color = color;
+            this.year = year;
+            this.mileage = mileage;
+        } catch(Exception e) {
+            System.out.println("Error initializing vehicle: " + e.getMessage());
+        }
+    }
+
+    public String addVehicle(String make, String model, String color, int year, int mileage) {
+        try {
+            this.make = make;
+            this.model = model;
+            this.color = color;
+            this.year = year;
+            this.mileage = mileage;
+            return "Vehicle added successfully";
+        } catch(Exception e) {
+            return "Failed to add vehicle: " + e.getMessage();
+        }
+    }
+
+    public String[] listVehicle() {
+        try {
+            return new String[] {
+                "Make: " + make,
+                "Model: " + model,
+                "Color: " + color,
+                "Year: " + year,
+                "Mileage: " + mileage
+            };
+        } catch(Exception e) {
+            return new String[] {"Failed to list vehicle: " + e.getMessage()};
+        }
+    }
+
+    public String removeVehicle() {
+        try {
+            this.make = "";
+            this.model = "";
+            this.color = "";
+            this.year = 0;
+            this.mileage = 0;
+            return "Vehicle removed successfully";
+        } catch(Exception e) {
+            return "Failed to remove vehicle: " + e.getMessage();
+        }
+    }
+
+    public String updateVehicle(String make, String model, String color, int year, int mileage) {
+        try {
+            this.make = make;
+            this.model = model;
+            this.color = color;
+            this.year = year;
+            this.mileage = mileage;
+            return "Vehicle updated successfully";
+        } catch(Exception e) {
+            return "Failed to update vehicle: " + e.getMessage();
+        }
+    }
+}
+
+public class AutomobileInventory {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            Automobile car = new Automobile("Toyota", "Camry", "Red", 2020, 15000);
+
+            String[] info = car.listVehicle();
+            for (String s : info)
+                System.out.println(s);
+
+            System.out.println(car.removeVehicle());
+            System.out.println(car.addVehicle("Honda", "Civic", "Blue", 2021, 5000));
+
+        } catch(Exception e) {
+            System.out.println("Program error: " + e.getMessage());
+        } finally {
+            sc.close();
+        }
+    }
+}
