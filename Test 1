@@ -1,0 +1,57 @@
+/*
+ Nick Dardano
+ 1/6/26
+Automobile class vehicle inventory
+ */
+
+import java.util.Scanner;
+
+class Automobile {
+    private make;   // ERROR: missing type
+    private model;
+    private String color;
+    private int year;
+    private mileage;  // ERROR: missing type
+
+    public Automobile() {
+        make = "";
+        model = "";
+        color = "";
+        year = 0;
+        mileage = 0;
+    }
+
+    public Automobile(make, model, color, year, mileage) {  // ERROR: missing types
+        this.make = make;
+        this.model = model;
+        this.color = color;
+        this.year = year;
+        this.mileage = mileage;
+    }
+
+    public String addVehicle(String make, String model, String color, int year, int mileage) {
+        this.make = make;
+        this.model = model;
+        this.color = color;
+        this.year = year;
+        this.mileage = mileage;
+        return "Vehicle added"; // NO error handling
+    }
+
+    public String[] listVehicle() {
+        return new String[] {make, model, color, ""+year, ""+mileage}; // not descriptive
+    }
+}
+
+public class AutomobileInventory {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Automobile car = new Automobile("Toyota", "Camry", "Red", 2020, 15000);
+
+        String[] info = car.listVehicle();
+        for (String s : info)
+            System.out.println(s);
+
+        sc.close();
+    }
+}
