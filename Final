@@ -4,6 +4,9 @@
 Automobile class vehicle inventory
  */
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 class Automobile {
@@ -13,7 +16,6 @@ class Automobile {
     private int year;
     private int mileage;
 
-    // Default constructor
     public Automobile() {
         try {
             this.make = "";
@@ -26,7 +28,6 @@ class Automobile {
         }
     }
 
-    // Parameterized constructor
     public Automobile(String make, String model, String color, int year, int mileage) {
         try {
             this.make = make;
@@ -46,7 +47,7 @@ class Automobile {
             this.color = color;
             this.year = year;
             this.mileage = mileage;
-            return "Vehicle added successfully";
+            return "Vehicle added successfully.";
         } catch(Exception e) {
             return "Failed to add vehicle: " + e.getMessage();
         }
@@ -73,7 +74,7 @@ class Automobile {
             this.color = "";
             this.year = 0;
             this.mileage = 0;
-            return "Vehicle removed successfully";
+            return "Vehicle removed successfully.";
         } catch(Exception e) {
             return "Failed to remove vehicle: " + e.getMessage();
         }
@@ -86,7 +87,7 @@ class Automobile {
             this.color = color;
             this.year = year;
             this.mileage = mileage;
-            return "Vehicle updated successfully";
+            return "Vehicle updated successfully.";
         } catch(Exception e) {
             return "Failed to update vehicle: " + e.getMessage();
         }
@@ -94,22 +95,77 @@ class Automobile {
 }
 
 public class AutomobileInventory {
+    static ArrayList<Automobile> inventory = new ArrayList<>();
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+
         try {
-            Automobile car = new Automobile("Toyota", "Camry", "Red", 2020, 15000);
+            // Add initial vehicle
+            Automobile car1 = new Automobile("Toyota", "Camry", "Red", 2020, 15000);
+            inventory.add(car1);
 
-            String[] info = car.listVehicle();
-            for (String s : info)
-                System.out.println(s);
+            // List inventory
+            listInventory();
 
-            System.out.println(car.removeVehicle());
-            System.out.println(car.addVehicle("Honda", "Civic", "Blue", 2021, 5000));
+            // Remove vehicle
+            System.out.println(car1.removeVehicle());
+
+            // Add new vehicle
+            Automobile car2 = new Automobile();
+            System.out.println(car2.addVehicle("Honda", "Civic", "Blue", 2021, 5000));
+            inventory.add(car2);
+
+            // List inventory
+            listInventory();
+
+            // Update vehicle
+            System.out.println(car2.updateVehicle("Honda", "Accord", "Black", 2022, 1000));
+
+            // List inventory after update
+            listInventory();
+
+            // Ask user to print to file
+            System.out.print("Do you want to print inventory to file? (Y/N): ");
+            String response = sc.nextLine().trim().toUpperCase();
+            if (response.equals("Y")) {
+                printInventoryToFile();
+                System.out.println("Inventory printed to C:\\Temp\\Autos.txt");
+            } else {
+                System.out.println("File will not be printed.");
+            }
 
         } catch(Exception e) {
             System.out.println("Program error: " + e.getMessage());
         } finally {
             sc.close();
+        }
+    }
+
+    public static void listInventory() {
+        System.out.println("Current inventory:");
+        for (Automobile car : inventory) {
+            String[] info = car.listVehicle();
+            for (String s : info) {
+                System.out.println(s);
+            }
+            System.out.println("-----------------");
+        }
+    }
+
+    public static void printInventoryToFile() {
+        try {
+            FileWriter writer = new FileWriter("C:\\Temp\\Autos.txt");
+            for (Automobile car : inventory) {
+                String[] info = car.listVehicle();
+                for (String s : info) {
+                    writer.write(s + System.lineSeparator());
+                }
+                writer.write("-----------------" + System.lineSeparator());
+            }
+            writer.close();
+        } catch(IOException e) {
+            System.out.println("Failed to write to file: " + e.getMessage());
         }
     }
 }
